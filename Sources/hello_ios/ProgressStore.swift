@@ -75,6 +75,17 @@ final class ProgressStore: ObservableObject {
         save()
     }
 
+    /// Отменяет один ответ: возвращает карточку в прежнее состояние
+    /// (`nil` — слово снова новое) и убирает ответ из статистики того дня.
+    func undoAnswer(_ word: Word, restoring state: CardState?, answeredAt date: Date) {
+        data.cards[word.id] = state
+        let key = Streak.key(date)
+        let count = data.activity[key, default: 0] - 1
+        data.activity[key] = count > 0 ? count : nil
+        now = Date()
+        save()
+    }
+
     func refreshDate() { now = Date() }
     func dismissError() { saveError = nil }
 
