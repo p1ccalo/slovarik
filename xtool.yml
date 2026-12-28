@@ -1,0 +1,4 @@
+version: 1
+bundleID: com.example.hello-ios
+iconPath: icon.png
+infoPath: Info.plist
